@@ -1,7 +1,7 @@
 {
 "layout": "<kind>/<year>/<number>",
 "since": "2026-11-10",
-"note": "Act folders before the layout move were named by the act id (slug); paths maps each id to its folder. Ids not placed by the rule keep their folder.",
+"note": "Act folders before the layout move were named by the act id (slug); paths maps each id to its folder. \"place\" gives a new act its folder; an act no rule places is held.",
 "paths": {
 "ordenanza-01-2026": "ordenanza/2026/01",
 "ordenanza-05-2026": "ordenanza/2026/05",
@@ -78,24 +78,32 @@
 "ordenanza-139-2023": "ordenanza/2023/139",
 "ordenanza-141-2026": "ordenanza/2026/141",
 "ordenanza-142-2024": "ordenanza/2024/142",
+"ordenanza-142-2026": "ordenanza/2026/142",
+"ordenanza-143-2026": "ordenanza/2026/143",
 "ordenanza-144-2023": "ordenanza/2023/144",
+"ordenanza-144-2026": "ordenanza/2026/144",
 "ordenanza-147-2023": "ordenanza/2023/147",
+"ordenanza-148-2026": "ordenanza/2026/148",
 "ordenanza-15-2025": "ordenanza/2025/15",
 "ordenanza-15-2026": "ordenanza/2026/15",
 "ordenanza-152-2025": "ordenanza/2025/152",
 "ordenanza-153-2022": "ordenanza/2022/153",
 "ordenanza-155-2022": "ordenanza/2022/155",
 "ordenanza-156-2022": "ordenanza/2022/156",
+"ordenanza-156-2026": "ordenanza/2026/156",
 "ordenanza-157-2022": "ordenanza/2022/157",
 "ordenanza-159-2022": "ordenanza/2022/159",
 "ordenanza-159-2024": "ordenanza/2024/159",
 "ordenanza-159-2025": "ordenanza/2025/159",
+"ordenanza-159-2026": "ordenanza/2026/159",
+"ordenanza-160-2026": "ordenanza/2026/160",
 "ordenanza-161-2023": "ordenanza/2023/161",
 "ordenanza-166-2023": "ordenanza/2023/166",
 "ordenanza-166-2024": "ordenanza/2024/166",
 "ordenanza-167-2023": "ordenanza/2023/167",
 "ordenanza-167-2025": "ordenanza/2025/167",
 "ordenanza-168-2025": "ordenanza/2025/168",
+"ordenanza-168-2026": "ordenanza/2026/168",
 "ordenanza-169-2024": "ordenanza/2024/169",
 "ordenanza-171-2025": "ordenanza/2025/171",
 "ordenanza-172-2025": "ordenanza/2025/172",
@@ -200,5 +208,39 @@
 "ordenanza-98-2024": "ordenanza/2024/98",
 "ordenanza-99-2022": "ordenanza/2022/99",
 "ordenanza-99-2026": "ordenanza/2026/99"
-}
+},
+"place": [
+[
+"(ordenanza|decreto|resolucion|decreto-ley)-(\\d[0-9a-z]*)-(1[6-9]\\d\\d|20[0-2]\\d)",
+"\\1/\\3/\\2"
+],
+[
+"(ordenanza|decreto|resolucion|decreto-ley)-(\\d[0-9a-z]*)-(1[6-9]\\d\\d|20[0-2]\\d)-(.+)",
+"\\1/\\3/\\2-\\4"
+],
+{
+"id": "(ordenanza|ley|decreto|decreto-ley)-([0-9a-z-]+)",
+"trailers": {
+"Published": "(?P<year>\\d{4})-.*"
+},
+"to": "\\1/\\g<year>/\\2"
+},
+{
+"id": "(ordenanza|ley|decreto|decreto-ley)-([0-9a-z-]+)",
+"trailers": {
+"In-force": "(?P<year>\\d{4})-.*"
+},
+"to": "\\1/\\g<year>/\\2"
+},
+[
+"(constitu\\w*|konstitu\\w*|verfassung|grundgesetz|lei-organica|ustava|ustav)(-.*)?",
+"constitution/\\g<0>"
+],
+[
+"(cod|kodeks|kodeksi|kodik|kod|codice|code|kodex)[a-z]*-.+",
+"code/\\g<0>"
+]
+],
+"unplaced": "hold",
+"extended": "2026-12-29"
 }
